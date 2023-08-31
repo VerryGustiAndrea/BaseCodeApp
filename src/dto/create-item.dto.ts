@@ -16,8 +16,9 @@ import {
     isAlphanumeric,
 } from 'class-validator';
 import { Type } from 'class-transformer';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
-export class CreateMenuDto {
+export default class CreateItemDto {
 
     @IsOptional()
     @Type(() => Number)
@@ -29,50 +30,30 @@ export class CreateMenuDto {
     @MinLength(5)
     // @IsOptional()
     @IsAlphanumeric()
+    @ApiProperty({ example: 'item1' })
     name?: string;
 
-    // @IsOptional()
-    @Type(() => Number)
-    @IsNumber()
-    m_category_menu?: number;
+    @IsOptional()
+    @ApiProperty({ example: 'description' })
+    description?: string;
 
     // @IsOptional()
     @Type(() => Number)
     @IsNumber()
+    @ApiProperty({ example: 100000 })
     price?: number;
 
     // @IsOptional()
     @Type(() => Number)
     @IsNumber()
+    @ApiProperty({ example: 50 })
     stock?: number;
 
-    // @IsOptional()
-    @IsAlphanumeric()
-    image?: string;
 
-    // @IsOptional()
-    @IsAlphanumeric()
-    menu_details?: string;
-
-    // @IsOptional()
-    @Type(() => Number)
-    @IsNumber()
-    discount?: number;
-
-    // @IsOptional()
-    @Type(() => Number)
-    @IsNumber()
-    recomend?: number;
 
 }
 
-export class CreateMenuImage {
-    fieldname: string;
-    originalname: string;
-    encoding: string;
-    mimetype: string;
-    buffer: Buffer;
-}
+
 
 //  class CreateMenuImage {
 //     file: Images[];

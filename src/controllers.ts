@@ -1,1 +1,4 @@
-export { default as MerchantController } from '@/module/merchant/merchant.controller';
+export { default as UserController } from '@/module/user/user.controller';
+export { default as InvoiceController } from '@/module/invoice/invoice.controller';
+export { default as ItemController } from '@/module/item/item.controller';
+export { default as CartController } from '@/module/cart/cart.controller';
