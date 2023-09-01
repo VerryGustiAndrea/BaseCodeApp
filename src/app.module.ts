@@ -7,7 +7,8 @@ import {
  UserModule,
  InvoiceModule,
  ItemModule,
- CartModule
+ CartModule,
+ TransferModule
 } from '@/modules';
 import { MailerModule } from '@nestjs-modules/mailer';
 import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handlebars.adapter';
@@ -56,11 +57,12 @@ import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handleba
         },
       },
     }),
-
+   
     forwardRef(() =>UserModule),
-    forwardRef(() =>ItemModule),
+    forwardRef(() =>InvoiceModule),
     forwardRef(() =>CartModule),
-    forwardRef(() =>InvoiceModule)
+    forwardRef(() =>ItemModule),
+    forwardRef(() =>TransferModule),
     
   ],
 })
