@@ -1,4 +1,6 @@
-console.log( (Math.random() + 1).toString(36).substring(4).toUpperCase())
+
+import { Big } from 'bigdecimal.js';
 
 
-console.log(new Date())
+
+console.log(Big('100000000000000000000').setScale(18, Big.prototype.ROUND_HALF_DOWN).toString())

@@ -7,3 +7,4 @@ export { default as CreateCartDto } from './create-cart.dto';
 export { default as UpdateCartDto } from './update-cart.dto';
 export { default as CreateInvoiceDto } from './create-invoice.dto';
 export { default as UpdateInvoiceDto } from './update-invoice.dto';
+export { default as SendTokenDto } from './send-token.dto';

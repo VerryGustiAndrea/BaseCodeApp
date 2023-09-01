@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, UseInterceptors, UploadedFile, UploadedFiles,HttpStatus , HttpCode} from '@nestjs/common';
+import { Controller,Query, Get, Post, Body, Patch, Param, Delete, UseGuards, UseInterceptors, UploadedFile, UploadedFiles,HttpStatus , HttpCode} from '@nestjs/common';
 import {  TransferService } from '@/services';
 // import { Item } from './transfer.model';
 import { Response, ErrorResponse } from '../../library';
@@ -15,7 +15,7 @@ import {
   FileFieldsInterceptor,
   FileInterceptor,
 } from '@nestjs/platform-express';
-import { CreateItemDto, UpdateItemDto } from '@/dto';
+import { CreateItemDto, SendTokenDto, UpdateItemDto } from '@/dto';
 import {
   InvalidCreateItemResponse,
   SuccessCreateItemResponse,
@@ -37,11 +37,44 @@ export default class TransferController {
 
 
 
-  @Get()
+  @Get('CheckBalance')
   @HttpCode(200)
-  async getMenu() {
-    const response = await this.transferService.CheckBalanceToken();
-    return Response(response, 'Success', 200);
+  async checkBalance(@Query('address') address: string) {
+    try {
+      const response = await this.transferService.CheckBalanceToken(address);
+      return Response(response, 'Success', 200);
+    } catch (error) {
+      return ErrorResponse('Error Fething Balance', 400);
+    }
+   
+    
+  }
+
+  @Post('/sendEtherium')
+  async sendEtherium(
+    @Body() sendTokenDto: SendTokenDto
+  ) {
+    
+    // try {
+      const response = await this.transferService.SendEtherium(sendTokenDto);
+    //   return Response(response, 'Success', 200);
+    // } catch (error) {
+    //   return ErrorResponse('Error Fething Balance', 400);
+    // }
+  }
+
+    
+  @Post('/sendStarxToken')
+  async sendStarxToken(
+    @Body() sendTokenDto: SendTokenDto
+  ) {
+    
+    try {
+      const response = await this.transferService.SendStarxToken(sendTokenDto);
+      return Response(response, 'Success', 200);
+    } catch (error) {
+      return ErrorResponse('Error Fething Balance', 400);
+    }
   }
 
 
