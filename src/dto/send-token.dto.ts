@@ -37,6 +37,7 @@ export default class SendTokenDto {
     @IsNotEmpty()
     @MinLength(5)
     @IsAlphanumeric()
+    @IsEthereumAddress()
     @ApiProperty({ example: '0xF4CCAf52301b18fF286AACce9a0Fc42e056e2E5c' })
     addressTo?: string;
 

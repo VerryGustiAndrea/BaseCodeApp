@@ -319,6 +319,7 @@ export default class AuthService {
       const hash = bcrypt.hashSync(param.password, salt);
       const user = await this.usersService.create(
         {
+          name: param.name,
           email: param.email.toLowerCase(),
           password: hash,
           address: param.address

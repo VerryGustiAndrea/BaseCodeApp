@@ -6,6 +6,7 @@ import { Invoice } from './invoice.model';
 import { Cart } from '../cart/cart.model';
 import { Item } from '../item/item.model';
 import {ItemService} from '@/services';
+import { User } from '../user/user.model';
 
 
 @Injectable()
@@ -22,7 +23,8 @@ export default class InvoiceService {
 
   async findAll(): Promise<Invoice[]> {
     return this.invoiceModel.findAll({include: [{
-      model: Cart
+      model: Cart, 
+      include: [{ model: User}, {model : Item}], 
     }]});
   }
 

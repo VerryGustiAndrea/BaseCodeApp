@@ -56,6 +56,7 @@ export default class UserService {
 
 
     const createdUser = new this.userModel({
+      name: param.name,
       email: param.email,
       password: param.password,
       address: param.address,

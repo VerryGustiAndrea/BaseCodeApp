@@ -4,6 +4,8 @@ import { InjectModel } from '@nestjs/sequelize';
 import { CreateCartDto , UpdateCartDto} from'@/dto';
 import { Cart } from './cart.model';
 import { Item } from '../item/item.model';
+import { User } from '../user/user.model';
+import { Invoice } from '../invoice/invoice.model';
 
 
 @Injectable()
@@ -17,7 +19,7 @@ export default class CartService {
 
 
   async findAll(): Promise<Cart[]> {
-    return this.cartModel.findAll();
+    return this.cartModel.findAll({include: [{ model: User}, {model : Item}, {model : Invoice }]});
   }
 
   async findOne(id: number): Promise<Cart | false> {
