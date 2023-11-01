@@ -7,12 +7,12 @@ async function bootstrap() {
   Logger.log('Starting the application');
   const app = await NestFactory.create(AppModule);
   app.useGlobalPipes(new ValidationPipe());
-
   app.enableCors();
+  
   if (process.env.SHOW_SWAGGER_API === 'true') {
     const options = new DocumentBuilder()
-      .setTitle('Starworks Test')
-      .setDescription('Starworks Test API')
+      .setTitle('API')
+      .setDescription('AEBD Conference')
       .setVersion('1.0')
       .addBearerAuth()
       .build();

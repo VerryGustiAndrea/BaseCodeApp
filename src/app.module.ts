@@ -5,13 +5,13 @@ import { SequelizeModule } from '@nestjs/sequelize';
 import { ConfigModule } from '@nestjs/config';
 import {
  UserModule,
- InvoiceModule,
- ItemModule,
- CartModule,
- TransferModule
+ PaymentModule,
+ PaperModule
 } from '@/modules';
 import { MailerModule } from '@nestjs-modules/mailer';
 import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handlebars.adapter';
+import { join } from 'path';
+
 
 @Module({
   imports: [ConfigModule.forRoot({
@@ -28,11 +28,11 @@ import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handleba
     autoLoadModels: true,
     synchronize: true,
   }),
+
     // MenuModule
     // MerchantModule,
     // ItemModule,
     // CartModule,
-    // InvoiceModule
     MailerModule.forRoot({
       transport: {
         host: process.env.GMAIL_SERVICE_HOST,
@@ -59,11 +59,9 @@ import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handleba
     }),
    
     forwardRef(() =>UserModule),
-    forwardRef(() =>InvoiceModule),
-    forwardRef(() =>CartModule),
-    forwardRef(() =>ItemModule),
-    forwardRef(() =>TransferModule),
     
+    forwardRef(() =>PaperModule),
+    forwardRef(() =>PaymentModule),
   ],
 })
 export class AppModule { }

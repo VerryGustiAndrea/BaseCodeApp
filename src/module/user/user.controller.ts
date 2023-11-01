@@ -117,16 +117,25 @@ export default class UserController {
   }
 
 
-  // @Get(':id')
-  // async findOne(@Param('id') id: string) {
-  //   const response = await this.userService.findOne(+id);
-  //   if (response !== false) {
-  //     return Response(response, 'Success', 200);
-  //   } else {
-  //     return Response(null, 'Data Not Found!', 204);
-  //   }
-  // }
+  @Get(':id')
+  async findOne(@Param('id') id: string) {
+    const response = await this.userService.findOne(+id);
+    if (response !== false) {
+      return Response(response, 'Success', 200);
+    } else {
+      return Response(null, 'Data Not Found!', 204);
+    }
+  }
 
+  @Get('')
+  async getAllUser() {
+    const response = await this.userService.findAll();
+    if (response) {
+      return Response(response, 'Success', 200);
+    } else {
+      return Response(null, 'Data Not Found!', 204);
+    }
+  }
 
   // @Delete(':id')
   // async remove(@Param('id') id: number) {

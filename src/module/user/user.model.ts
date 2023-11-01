@@ -12,7 +12,8 @@ import {
   PrimaryKey,
   HasMany
 } from 'sequelize-typescript';
-import { Cart } from '../cart/cart.model';
+import { Paper } from '../paper/paper.model';
+import { Payment } from '../payment/payment.model';
 
 @Table
 export class User extends Model {
@@ -22,10 +23,12 @@ export class User extends Model {
   @Column
   ({ type: DataType.INTEGER })
   id: number;
+  
+  @HasMany(() => Paper)
+  paper: Paper[];
 
-  @HasMany(() => Cart )
-  cart: Cart[];
-
+  @HasMany(() => Payment)
+  payment: Payment[];
 
   @ApiProperty()
   @Column
@@ -46,7 +49,7 @@ export class User extends Model {
   @ApiProperty()
   @Column
   ({ type: DataType.STRING })
-  address: string;
+  role: string;
 
 
   @AllowNull(true)

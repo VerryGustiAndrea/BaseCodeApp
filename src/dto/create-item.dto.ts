@@ -16,45 +16,20 @@ import {
     isAlphanumeric,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 
-export default class CreateItemDto {
-
-    @IsOptional()
-    @Type(() => Number)
-    @IsNumber()
-    id?: number;
-    // @IsOptional()
-
-    @IsNotEmpty()
-    @MinLength(5)
-    // @IsOptional()
-    @IsAlphanumeric()
-    @ApiProperty({ example: 'item1' })
-    name?: string;
-
-    @IsOptional()
-    @ApiProperty({ example: 'description' })
-    description?: string;
-
-    // @IsOptional()
-    @Type(() => Number)
-    @IsNumber()
-    @ApiProperty({ example: 100000 })
-    price?: number;
-
-    // @IsOptional()
-    @Type(() => Number)
-    @IsNumber()
-    @ApiProperty({ example: 50 })
-    stock?: number;
-
-
-
+export default class CreatePaperDto {
+    @ApiProperty({ type: 'string', format: 'binary' })
+    images: Images[];
 }
 
 
 
-//  class CreateMenuImage {
-//     file: Images[];
-// }
+class Images {
+    fieldname: string;
+    originalname: string;
+    encoding: string;
+    mimetype: string;
+    buffer: Buffer;
+}
+

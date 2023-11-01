@@ -322,7 +322,7 @@ export default class AuthService {
           name: param.name,
           email: param.email.toLowerCase(),
           password: hash,
-          address: param.address
+          role: param.role
         }
       );
       delete user.password;

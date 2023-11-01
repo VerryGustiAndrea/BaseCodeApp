@@ -25,6 +25,6 @@ export default class RegisterRequest {
 
   @IsNotEmpty()
   @ApiProperty()
-  address: string;
+  role: string;
 
 }

@@ -59,7 +59,7 @@ export default class UserService {
       name: param.name,
       email: param.email,
       password: param.password,
-      address: param.address,
+      role: param.role,
       confirmationId: randomstring.generate({
         length: 45,
         charset: 'alphabetic',
