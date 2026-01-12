@@ -1,5 +1,5 @@
 {
-  "name": "starworks-loyality",
+  "name": "PT.AmbisNusantara-AI",
   "version": "0.0.1",
   "description": "",
   "author": "",
@@ -39,6 +39,7 @@
     "mysql2": "^2.2.5",
     "passport": "^0.6.0",
     "passport-jwt": "^4.0.1",
+    "pm2": "^6.0.14",
     "randomstring": "^1.3.0",
     "reflect-metadata": "^0.1.13",
     "rimraf": "^3.0.2",
