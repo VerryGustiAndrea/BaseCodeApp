@@ -3,12 +3,10 @@ import { UserService } from '@/services';
 import { UserController } from '@/controllers';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { User } from './user.model';
-import {  AuthModule, PaperModule, PaymentModule} from '@/modules'
+import {  AuthModule} from '@/modules'
 @Module({
   imports: [SequelizeModule.forFeature([User]),
-  forwardRef(() => AuthModule),
-  forwardRef(() => PaperModule),
-  forwardRef(() => PaymentModule)
+  forwardRef(() => AuthModule)
 ],
   controllers: [UserController],
   providers: [UserService],

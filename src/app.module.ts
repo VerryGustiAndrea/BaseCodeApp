@@ -5,8 +5,7 @@ import { SequelizeModule } from '@nestjs/sequelize';
 import { ConfigModule } from '@nestjs/config';
 import {
  UserModule,
- PaymentModule,
- PaperModule
+ HomeModule
 } from '@/modules';
 import { MailerModule } from '@nestjs-modules/mailer';
 import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handlebars.adapter';
@@ -60,8 +59,8 @@ import { join } from 'path';
    
     forwardRef(() =>UserModule),
     
-    forwardRef(() =>PaperModule),
-    forwardRef(() =>PaymentModule),
+    forwardRef(() =>HomeModule),
+    //forwardRef(() =>PaymentModule),
   ],
 })
 export class AppModule { }
