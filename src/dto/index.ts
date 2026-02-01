@@ -11,3 +11,5 @@ export { default as UserPaperFile } from './create-paper.dto';
 export { default as UpdateInvoiceDto } from './update-invoice.dto';
 export { default as SendTokenDto } from './send-token.dto';
 export { default as CreateHomeDto } from './home/create-home.dto';
+export { default as HomeResponseDto } from './home/response-home.dto';
+

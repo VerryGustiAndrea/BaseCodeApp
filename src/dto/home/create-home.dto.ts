@@ -9,6 +9,7 @@ import {
   Min,
   Max,
 } from 'class-validator';
+import { Exclude, Expose } from 'class-transformer';
 
 export default class CreateHomeDto {
   @ApiProperty()
@@ -20,11 +21,11 @@ export default class CreateHomeDto {
   address: string;
 
   @ApiProperty()
-  @IsNumber()
+  // @IsNumber()
   price: number;
 
   @ApiProperty({ example: ['wifi', 'ac'] })
-  @IsArray()
+  // @IsArray()
   @IsString({ each: true })
   facility: string[];
 
@@ -33,9 +34,9 @@ export default class CreateHomeDto {
   type: 'house' | 'apartment' | 'villa';
 
   @ApiProperty({ example: 4.5 })
-  @Min(0)
-  @Max(5)
-  rating: number;
+  // @Min(0)
+  // @Max(5)
+  rating: string;
 
   @ApiProperty({
     example: { lat: -6.2, lng: 106.8 },
@@ -44,4 +45,12 @@ export default class CreateHomeDto {
     lat: number;
     lng: number;
   };
+
+  @ApiProperty({
+    type: 'string',
+    format: 'binary',
+    isArray: true,
+    required: true,
+  })
+  images: any;
 }

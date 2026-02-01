@@ -41,8 +41,9 @@ export default class HomeService {
     limit: number;
   }) {
     const offset = (page - 1) * limit;
-
-    return this.homeModel.findAndCountAll({
+    const baseUrl = process.env.BASE_URL || 'http://localhost:3000';
+  
+    const result = await this.homeModel.findAndCountAll({
       where: keyword
         ? {
             [Op.or]: [
@@ -55,5 +56,32 @@ export default class HomeService {
       offset,
       order: [['createdAt', 'DESC']],
     });
+  
+    const rows = result.rows.map((item) => {
+      const imagesRaw = item.getDataValue('image');
+  
+      const images = imagesRaw
+        ? imagesRaw
+            .split('|')
+            .filter(Boolean)
+            .map(
+              (img) =>
+                `${baseUrl}/uploads/home/${encodeURIComponent(img)}`,
+            )
+        : [];
+  
+      return {
+        ...item.toJSON(),
+        images,
+      };
+    });
+  
+    return {
+      count: result.count,
+      page,
+      limit,
+      totalPage: Math.ceil(result.count / limit),
+      rows,
+    };
   }
 }

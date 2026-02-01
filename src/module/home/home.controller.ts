@@ -19,6 +19,10 @@ import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { HomeService } from '@/services';
 import { CreateHomeDto } from '@/dto';
 import { Response, ErrorResponse } from '@/library';
+import { diskStorage } from 'multer';
+import { extname } from 'path';
+import { plainToClass } from 'class-transformer';
+import { HomeResponseDto } from '@/dto';
 
 @ApiTags('home')
 @Controller('homes')
@@ -29,9 +33,32 @@ export default class HomeController {
   @ApiOperation({ summary: 'Create home with multiple images' })
   @ApiConsumes('multipart/form-data')
   @UseInterceptors(
-    FileFieldsInterceptor([
-      { name: 'images', maxCount: 10 }, // upload banyak gambar
-    ]),
+    FileFieldsInterceptor(
+      [{ name: 'images', maxCount: 10 }],
+      {
+        storage: diskStorage({
+          destination: './uploads/home',
+          filename: (req, file, callback) => {
+            const uniqueName =
+              Date.now() + '-' + Math.round(Math.random() * 1e9);
+            const ext = extname(file.originalname);
+            callback(null, `home-${uniqueName}${ext}`);
+          },
+        }),
+        fileFilter: (req, file, callback) => {
+          if (!file.mimetype.match(/\/(jpg|jpeg|png|webp)$/)) {
+            return callback(
+              new Error('Only image files are allowed'),
+              false,
+            );
+          }
+          callback(null, true);
+        },
+        limits: {
+          fileSize: 5 * 1024 * 1024, // 5MB
+        },
+      },
+    ),
   )
   @ApiBody({
     description: 'Create home',
@@ -47,9 +74,8 @@ export default class HomeController {
     if (!files?.images || files.images.length === 0) {
       return ErrorResponse('Image is required', HttpStatus.BAD_REQUEST);
     }
-
+  
     const result = await this.homeService.createHome(body, files.images);
-
     return Response(result, 'Home created successfully', HttpStatus.CREATED);
   }
 
@@ -79,18 +105,23 @@ export default class HomeController {
       return Response([], 'Data Not Found', 204);
     }
 
-    return Response(
-      {
-        data: result.rows,
-        meta: {
-          total: result.count,
-          page,
-          limit,
-          totalPage: Math.ceil(result.count / limit),
-        },
+  // 🔥 TRANSFORM DI SINI
+  const data = plainToClass(HomeResponseDto, result.rows, {
+    excludeExtraneousValues: true,
+  });
+
+  return Response(
+    {
+      data,
+      meta: {
+        total: result.count,
+        page,
+        limit,
+        totalPage: Math.ceil(result.count / limit),
       },
-      'Success',
-      HttpStatus.OK
-    );
+    },
+    'Success',
+    HttpStatus.OK,
+  );
   }
 }

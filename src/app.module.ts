@@ -10,10 +10,13 @@ import {
 import { MailerModule } from '@nestjs-modules/mailer';
 import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handlebars.adapter';
 import { join } from 'path';
-
+import { ServeStaticModule } from '@nestjs/serve-static';
 
 @Module({
-  imports: [ConfigModule.forRoot({
+  imports: [ServeStaticModule.forRoot({
+    rootPath: join(__dirname, '..', '..', 'uploads'),
+    serveRoot: '/uploads', // URL path
+  }),ConfigModule.forRoot({
     envFilePath: '.env',
   }),
   SequelizeModule.forRoot({
